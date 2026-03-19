@@ -1,0 +1,136 @@
+## Global Variable
+@BaseUrl = http://127.0.0.1:8080
+
+### ---------------------------------------
+## Root
+### ---------------------------------------
+
+### Health check API
+GET {{BaseUrl}}/
+Content-Type: application/json
+
+### ---------------------------------------
+## Auth
+### ---------------------------------------
+
+### Register
+# @name Register
+POST {{BaseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Tester Auction",
+  "email": "tester.auction@mail.com",
+  "password": "password123"
+}
+
+### Login
+# @name Login
+POST {{BaseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "tester.auction@mail.com",
+  "password": "password123"
+}
+
+> {%
+    client.global.set("authToken", response.body.token);
+%}
+
+### ---------------------------------------
+## Profile
+### ---------------------------------------
+
+### Get profile
+GET {{BaseUrl}}/api/profile
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+### Update profile
+PUT {{BaseUrl}}/api/profile
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Tester Auction Update",
+  "bio": "Saya suka ikut lelang gadget."
+}
+
+### ---------------------------------------
+## Home
+### ---------------------------------------
+
+### Get home data
+GET {{BaseUrl}}/api/home
+Content-Type: application/json
+
+### ---------------------------------------
+## Auctions
+### ---------------------------------------
+
+### List auctions (search/filter/pagination)
+GET {{BaseUrl}}/api/auctions?search=&category=&status=OPEN&sortBy=newest&page=1&pageSize=10
+Content-Type: application/json
+
+### Create auction
+# @name CreateAuction
+POST {{BaseUrl}}/api/auctions
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "title": "Nintendo Switch OLED",
+  "description": "Kondisi mulus, fullset, garansi toko.",
+  "category": "Electronics",
+  "condition": "LIKE_NEW",
+  "startPrice": 3200000,
+  "buyNowPrice": 4200000,
+  "endAt": 1900000000000,
+  "imageUrl": "https://example.com/images/switch-oled.jpg"
+}
+
+> {%
+    client.global.set("auctionId", response.body.id);
+%}
+
+### Get auction detail
+GET {{BaseUrl}}/api/auctions/{{auctionId}}
+Content-Type: application/json
+
+### Update auction
+PUT {{BaseUrl}}/api/auctions/{{auctionId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "title": "Nintendo Switch OLED - Updated",
+  "buyNowPrice": 4100000
+}
+
+### Place bid
+POST {{BaseUrl}}/api/auctions/{{auctionId}}/bids
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "amount": 3500000
+}
+
+### Get auction bids
+GET {{BaseUrl}}/api/auctions/{{auctionId}}/bids
+Content-Type: application/json
+
+### Delete auction
+DELETE {{BaseUrl}}/api/auctions/{{auctionId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+### ---------------------------------------
+## My Auctions
+### ---------------------------------------
+
+### List auctions milik user login
+GET {{BaseUrl}}/api/profile/auctions?status=OPEN&sortBy=newest&page=1&pageSize=10
+Authorization: Bearer {{authToken}}
+Content-Type: application/json

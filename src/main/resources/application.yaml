@@ -1,0 +1,12 @@
+ktor:
+  application:
+    modules:
+      - org.delcom.ApplicationKt.module
+  deployment:
+    port: 8080
+jwt:
+  secret: "change-this-secret-in-production"
+  issuer: "auction-api"
+  audience: "auction-android-app"
+  realm: "auction-app"
+  expiresInHours: 168
