@@ -28,6 +28,19 @@ fun Route.registerAuctionRoutes(
 
     route("/auctions") {
         get {
+            val limit = call.request.queryParameters["limit"]?.toIntOrNull()
+                ?: call.request.queryParameters["pageSize"]?.toIntOrNull()
+                ?: 10
+            val safeLimit = limit.coerceAtLeast(1)
+
+            val page = call.request.queryParameters["page"]?.toIntOrNull()
+                ?.takeIf { it > 0 }
+                ?: run {
+                    val offset = call.request.queryParameters["offset"]?.toIntOrNull()
+                        ?.coerceAtLeast(0)
+                    if (offset == null) 1 else (offset / safeLimit) + 1
+                }
+
             val query = AuctionQuery(
                 search = call.request.queryParameters["search"],
                 category = call.request.queryParameters["category"],
@@ -38,8 +51,8 @@ fun Route.registerAuctionRoutes(
                 maxPrice = call.request.queryParameters["maxPrice"]?.toDoubleOrNull(),
                 sellerId = call.request.queryParameters["sellerId"],
                 sortBy = call.request.queryParameters["sortBy"] ?: "newest",
-                page = call.request.queryParameters["page"]?.toIntOrNull() ?: 1,
-                pageSize = call.request.queryParameters["pageSize"]?.toIntOrNull() ?: 10
+                page = page,
+                pageSize = safeLimit
             )
             call.respond(auctionService.listAuctions(query))
         }

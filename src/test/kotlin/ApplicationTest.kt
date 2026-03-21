@@ -1,5 +1,6 @@
 package org.delcom
 
+import io.ktor.client.HttpClient
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
@@ -92,11 +93,12 @@ class ApplicationTest {
         }
         assertEquals(HttpStatusCode.Created, createResponse.status)
 
-        val response = client.get("/api/auctions?page=1&pageSize=3&search=iphone")
+        val response = client.get("/api/auctions?page=1&limit=3&search=iphone&category=electronics")
         assertEquals(HttpStatusCode.OK, response.status)
         val body = response.bodyAsText()
         assertTrue(body.contains("items"))
         assertTrue(body.contains("iPhone"))
+        assertTrue(body.contains("\"pageSize\":3"), body)
     }
 
     @Test
