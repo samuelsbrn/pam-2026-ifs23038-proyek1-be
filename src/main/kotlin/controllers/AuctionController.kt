@@ -57,7 +57,7 @@ fun Route.registerAuctionRoutes(
                 return@get
             }
 
-            call.respond(auctionService.toAuctionResponse(auction))
+            call.respond(auctionService.toAuctionDetailResponse(auction))
         }
 
         get("/{id}/bids") {

@@ -74,6 +74,11 @@ class AuctionService(
         return auction.toAuctionResponse(userRepository, auctionRepository.bidCount(auction.id))
     }
 
+    override fun toAuctionDetailResponse(auction: AuctionRecord): AuctionItemResponse {
+        val bids = listBids(auction.id)
+        return toAuctionResponse(auction).copy(bids = bids)
+    }
+
     override fun listBids(auctionId: String): List<BidResponse> {
         return auctionRepository.listBids(auctionId).map { it.toBidResponse(userRepository) }
     }

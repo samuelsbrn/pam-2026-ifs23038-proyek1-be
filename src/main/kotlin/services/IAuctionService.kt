@@ -13,6 +13,7 @@ interface IAuctionService {
     fun listAuctions(query: AuctionQuery): AuctionListResponse
     fun findAuctionById(auctionId: String): AuctionRecord?
     fun toAuctionResponse(auction: AuctionRecord): org.delcom.data.AuctionItemResponse
+    fun toAuctionDetailResponse(auction: AuctionRecord): org.delcom.data.AuctionItemResponse
     fun listBids(auctionId: String): List<BidResponse>
     fun placeBid(auctionId: String, userId: String, amount: Double): PlaceBidResult
     fun toPlaceBidResponse(result: PlaceBidResult.Success): PlaceBidResponse

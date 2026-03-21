@@ -18,6 +18,7 @@ data class AuctionItemResponse(
     val endAt: Long,
     val imageUrl: String? = null,
     val bidCount: Int,
+    val bids: List<BidResponse> = emptyList(),
     val seller: UserSummary,
     val createdAt: Long,
     val updatedAt: Long
