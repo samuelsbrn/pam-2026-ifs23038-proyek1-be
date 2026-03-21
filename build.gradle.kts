@@ -20,6 +20,20 @@ application {
     mainClass = "org.delcom.ApplicationKt"
 }
 
+tasks.named<JavaExec>("run") {
+    val runtimePort = System.getenv("PORT") ?: System.getenv("APP_PORT")
+    if (!runtimePort.isNullOrBlank()) {
+        args("-port=$runtimePort")
+    }
+
+    val runtimeHost = System.getenv("HOST")
+        ?: System.getenv("APP_HOST")
+        ?: "0.0.0.0"
+    if (runtimeHost.isNotBlank()) {
+        args("-host=$runtimeHost")
+    }
+}
+
 dependencies {
     implementation("io.ktor:ktor-server-core-jvm")
     implementation("io.ktor:ktor-server-netty")

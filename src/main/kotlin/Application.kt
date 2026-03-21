@@ -11,7 +11,22 @@ import org.delcom.services.configureSecurity
 import org.delcom.services.defaultJwtConfig
 
 fun main(args: Array<String>) {
-    io.ktor.server.netty.EngineMain.main(args)
+    val runtimeArgs = buildList {
+        addAll(args)
+        val envPort = System.getenv("PORT")?.toIntOrNull()
+            ?: System.getenv("APP_PORT")?.toIntOrNull()
+        if (envPort != null) {
+            add("-port=$envPort")
+        }
+
+        val envHost = System.getenv("HOST")?.trim()?.takeIf { it.isNotEmpty() }
+            ?: System.getenv("APP_HOST")?.trim()?.takeIf { it.isNotEmpty() }
+        if (envHost != null) {
+            add("-host=$envHost")
+        }
+    }.toTypedArray()
+
+    io.ktor.server.netty.EngineMain.main(runtimeArgs)
 }
 
 fun Application.module() {

@@ -1,12 +1,12 @@
 ## Global Variable
-@BaseUrl = http://127.0.0.1:8080
+@BaseUrl = https://pam-2026-proyek1-ifs23038-be.samuelsbrn.site
 
 ### ---------------------------------------
 ## Root
 ### ---------------------------------------
 
 ### Health check API
-GET {{BaseUrl}}/
+GET {{BaseUrl}}
 Content-Type: application/json
 
 ### ---------------------------------------
